@@ -1,0 +1,26 @@
+[Unit]
+Description=Claude Code Remote Control server for engram
+
+[Service]
+# %h is the user's home directory. Point this at your engram checkout.
+WorkingDirectory=%h/src/engram
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=LANG=C.UTF-8
+# Each session is a claude process of roughly 250-350 MB that lives until the session ends. Size the capacity to the
+# machine's memory, leaving room for anything else it runs.
+ExecStart=%h/.local/bin/claude remote-control --capacity 6
+# stdout is the status screen, redrawn about once a second. systemd logs starts, exits and OOM kills on its own.
+StandardOutput=null
+StandardError=journal
+# Past this the kernel kills the largest session in this unit instead of the machine freezing. OOMPolicy=continue
+# keeps the server and the other sessions running when that happens.
+MemoryMax=2560M
+OOMPolicy=continue
+# Ctrl+C is the documented stop that leaves sessions unarchived, so the next start brings them back.
+KillSignal=SIGINT
+# The server exits after about ten minutes without network.
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

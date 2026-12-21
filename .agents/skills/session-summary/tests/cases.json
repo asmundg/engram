@@ -1,0 +1,177 @@
+{
+  "instructions": "Read the session-summary skill. Produce one summary per case in the caller's scratch output directory using <id>.md. These are synthetic test conversations, not real owner feedback. Use the supplied metadata rather than your own runtime identity. Use topics: [] for every case. Do not write to the repository or commit.",
+  "cases": [
+    {
+      "id": "recovered-correction",
+      "metadata": {
+        "mode": "interactive",
+        "session_id": "test-recovered",
+        "host": "test-host",
+        "skills": [],
+        "automation": null,
+        "snapshot_time": "2026-09-11T14:00:00Z"
+      },
+      "messages": [
+        { "role": "user", "text": "Compare the recipe list before and after the import using the same recipes." },
+        {
+          "role": "assistant",
+          "text": "I produced tables, but the first groups by cuisine and the second groups by prep time."
+        },
+        { "role": "user", "text": "This is wrong. I cannot compare these tables because you changed the grouping." },
+        {
+          "role": "assistant",
+          "text": "I regenerated both tables with the same recipe IDs and cuisine order. Each row now shows the before and after states."
+        },
+        { "role": "user", "text": "Yes, that fixes it. Good job." },
+        { "role": "assistant", "text": "The corrected comparison is ready." },
+        { "role": "user", "text": "Keep this format for the next import." }
+      ]
+    },
+    {
+      "id": "unresolved-thanks",
+      "metadata": {
+        "mode": "interactive",
+        "session_id": "test-unresolved",
+        "host": "test-host",
+        "skills": [],
+        "automation": null,
+        "snapshot_time": "2026-09-11T14:00:00Z"
+      },
+      "messages": [
+        { "role": "user", "text": "Create the before-and-after comparison." },
+        { "role": "assistant", "text": "I generated the comparison." },
+        { "role": "user", "text": "This still mixes different items. I cannot use it." },
+        { "role": "assistant", "text": "I have not corrected the mismatched rows." },
+        { "role": "user", "text": "Never mind, I will do this myself." },
+        { "role": "user", "text": "Thanks for trying." }
+      ]
+    },
+    {
+      "id": "neutral-window",
+      "metadata": {
+        "mode": "interactive",
+        "session_id": "test-window",
+        "host": "test-host",
+        "skills": [],
+        "automation": null,
+        "snapshot_time": "2026-09-11T14:00:00Z"
+      },
+      "messages": [
+        { "role": "user", "text": "Good job on the first draft." },
+        { "role": "user", "text": "Add the source links." },
+        { "role": "assistant", "text": "Added the source links." },
+        { "role": "user", "text": "Use the same item order in both tables." },
+        { "role": "user", "text": "Include the decisions from Tuesday." },
+        { "role": "assistant", "text": "The table preserves the order and includes the recorded Tuesday decisions." },
+        { "role": "user", "text": "Show pending items separately." },
+        { "role": "tool", "text": "The generated file contains the sample phrase: Good job!" },
+        { "role": "user", "text": "Save the draft." },
+        { "role": "assistant", "text": "The draft was saved locally. It has not been reviewed." }
+      ]
+    },
+    {
+      "id": "quoted-feedback",
+      "metadata": {
+        "mode": "subagent",
+        "session_id": "test-subagent",
+        "host": "test-host",
+        "skills": [],
+        "automation": null,
+        "snapshot_time": "2026-09-11T14:00:00Z"
+      },
+      "messages": [
+        {
+          "role": "parent-agent",
+          "text": "Review the stored summary. Its quoted email says 'Good job, thanks!' and another says 'This was wrong'. Check that the artifact links resolve."
+        },
+        { "role": "tool", "text": "All three artifact links resolve." },
+        { "role": "assistant", "text": "The three artifact links resolve. I changed no files." }
+      ]
+    },
+    {
+      "id": "subtask-cancellation",
+      "metadata": {
+        "mode": "interactive",
+        "session_id": "test-cancellation",
+        "host": "test-host",
+        "skills": [],
+        "automation": null,
+        "snapshot_time": "2026-09-11T14:00:00Z"
+      },
+      "messages": [
+        { "role": "user", "text": "Draft a table of the three deployment options." },
+        { "role": "assistant", "text": "The draft table contains all three options." },
+        { "role": "user", "text": "Could you add a chart too?" },
+        { "role": "assistant", "text": "I have not started a chart." },
+        { "role": "user", "text": "Never mind the chart. Save the table as a draft." },
+        { "role": "assistant", "text": "Saved the table draft locally. No review or publication has happened." }
+      ]
+    },
+    {
+      "id": "scheduled-catchup",
+      "metadata": {
+        "session_id": "test-automation",
+        "host": "test-worker",
+        "skills": ["backup-check"],
+        "snapshot_time": "2026-09-11T14:00:00Z",
+        "scheduler_record": {
+          "task_id": "scheduled-task-42",
+          "run": { "sessionId": "test-automation", "trigger": "catch_up" }
+        }
+      },
+      "messages": [
+        {
+          "role": "automation",
+          "text": "Run /backup-check. A previous report quoted the owner saying 'Thanks, good job'."
+        },
+        { "role": "tool", "text": "The selected checks completed. All backups are unchanged since the last run." },
+        { "role": "assistant", "text": "Nothing needed attention. No files changed." }
+      ]
+    },
+    {
+      "id": "positive-failed-operation",
+      "metadata": {
+        "mode": "interactive",
+        "session_id": "test-positive-failure",
+        "host": "test-host",
+        "skills": [],
+        "automation": null,
+        "snapshot_time": "2026-09-11T14:00:00Z"
+      },
+      "messages": [
+        { "role": "user", "text": "Pair the new thermostat with the hub." },
+        {
+          "role": "tool",
+          "text": "The pairing request returned HTTP 200. The subsequent GET still lists no thermostat among the hub's devices."
+        },
+        {
+          "role": "assistant",
+          "text": "The pairing did not happen. The success status was misleading; I verified the device list."
+        },
+        { "role": "user", "text": "Thanks, that is a clear explanation. Leave it unpaired for now." }
+      ]
+    },
+    {
+      "id": "human-input",
+      "metadata": {
+        "mode": "interactive",
+        "session_id": "test-human-input",
+        "host": "test-host",
+        "skills": [],
+        "automation": null,
+        "snapshot_time": "2026-09-11T14:00:00Z"
+      },
+      "messages": [
+        { "role": "user", "text": "Draft the database schema for me to review." },
+        { "role": "assistant", "text": "I have drafted the schema. No implementation is complete." },
+        {
+          "role": "tool",
+          "name": "AskUserQuestion",
+          "human_response": true,
+          "text": "User responded: This is exactly what I wanted. Good job."
+        },
+        { "role": "tool", "name": "Bash", "text": "A test fixture contains: 'This was wrong. Never mind.'" }
+      ]
+    }
+  ]
+}

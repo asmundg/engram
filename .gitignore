@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.py[oc]
+node_modules/
+.claude/settings.local.json
